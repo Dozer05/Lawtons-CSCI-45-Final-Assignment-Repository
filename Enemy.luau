@@ -6,7 +6,7 @@ local debounce = false
 NPC.Humanoid.Touched:Connect(function(hit)
 	if hit.Parent:FindFirstChild("Humanoid") and not debounce then --way to specify player?
 		local player = game.Players:GetPlayerFromCharacter(hit.Parent)
-		if player then
+		if player and NPC.Humanoid.Health > 0 then
 			debounce = true
 			hit.Parent.Humanoid.Health -= 100
 			wait(1)
