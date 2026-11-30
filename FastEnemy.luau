@@ -2,6 +2,7 @@ local Player = game:GetService("Players")
 local NPC = script.Parent
 local debounce = false
 
+--Attack
 NPC.Humanoid.Touched:Connect(function(hit)
 	if hit.Parent:FindFirstChild("Humanoid") and not debounce then --way to specify player?
 		local player = game.Players:GetPlayerFromCharacter(hit.Parent)
@@ -14,6 +15,7 @@ NPC.Humanoid.Touched:Connect(function(hit)
 	end
 end)
 
+--Move
 while true do
 	local CurrentPlayer = Player:GetPlayers()
 	local ClosestRoot
