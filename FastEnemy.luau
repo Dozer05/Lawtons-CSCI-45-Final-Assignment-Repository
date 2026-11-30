@@ -10,6 +10,7 @@ NPC.Humanoid.Touched:Connect(function(hit)
 			hit.Parent.Humanoid.Health -= 100
 			wait(1)
 			debounce = false
+		end
 	end
 end)
 
