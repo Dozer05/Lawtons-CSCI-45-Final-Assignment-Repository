@@ -8,7 +8,7 @@ local isHopping = false
 local humanoid
 
 local function onKeyPressed(input, gameProcessed)
-	if not gameProcessedEvent and (input.KeyCode == Enum.KeyCode.A or input.KeyCode == Enum.KeyCode.D) and humanoid.FloorMaterial == Enum.Material.Air then
+	if not gameProcessedEvent and (input.KeyCode == Enum.KeyCode.Space) and humanoid.FloorMaterial == Enum.Material.Air then
 		isHopping = true
 		while isHopping and humanoid.WalkSpeed < maxSpeed do
 			humanoid.WalkSpeed = math.min(humanoid.WalkSpeed + speedIncrement * 4, maxSpeed)
@@ -19,7 +19,7 @@ local function onKeyPressed(input, gameProcessed)
 end
 
 local function onKeyRelease(input)
-	if input.KeyCode == Enum.KeyCode.A or input.KeyCode == Enum.KeyCode.D then
+	if input.KeyCode == Enum.KeyCode.Space then
 		isHopping = false
 		local index = 1
 		while isHopping == false and humanoid.WalkSpeed > baseSpeed do
